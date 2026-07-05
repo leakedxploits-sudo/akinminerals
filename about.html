@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>About Us | Akin Minerals - Premier African Gold Extraction</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --gold: #D4AF37; --gold-light: #F4E8C1; --gold-dark: #AA8C2C; --black: #0a0a0a; --dark-gray: #111111; --text: #ffffff; --text-muted: #888888; }
+    body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--text); overflow-x: hidden; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, h5 { font-family: 'Playfair Display', serif; }
+    
+    /* Mobile Menu Toggle */
+    .mobile-menu-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 5px; z-index: 1001; }
+    .mobile-menu-toggle span { display: block; width: 25px; height: 2px; background: var(--gold); transition: all 0.3s ease; }
+    .mobile-menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .mobile-menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .mobile-menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+    
+    /* Mobile Navigation */
+    .mobile-nav { display: none; position: fixed; top: 0; left: -100%; width: 80%; max-width: 400px; height: 100vh; background: rgba(10,10,10,0.98); backdrop-filter: blur(20px); z-index: 999; padding: 100px 40px 40px; transition: left 0.3s ease; border-right: 1px solid rgba(212,175,55,0.2); }
+    .mobile-nav.active { left: 0; }
+    .mobile-nav ul { list-style: none; }
+    .mobile-nav li { margin-bottom: 25px; }
+    .mobile-nav a { color: var(--text); text-decoration: none; font-size: 16px; font-weight: 500; letter-spacing: 1px; display: block; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); transition: color 0.3s ease; }
+    .mobile-nav a:hover, .mobile-nav a.active { color: var(--gold); }
+    .mobile-nav .btn { margin-top: 30px; width: 100%; justify-content: center; }
+    .mobile-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 998; opacity: 0; transition: opacity 0.3s ease; }
+    .mobile-overlay.active { opacity: 1; }
+    
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 0; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(212,175,55,0.1); transition: all 0.3s ease; }
+    .site-header.scrolled { background: rgba(10,10,10,0.98); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(212,175,55,0.1); }
+    .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 15px; }
+    .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 24px; color: var(--black); }
+    .logo-text span:first-child { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; color: var(--gold); letter-spacing: 2px; }
+    .logo-text span:last-child { font-size: 10px; color: var(--text-muted); letter-spacing: 3px; text-transform: uppercase; }
+    .main-nav { display: flex; gap: 35px; list-style: none; }
+    .main-nav a { color: var(--text); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s ease; position: relative; }
+    .main-nav a:hover, .main-nav a.active { color: var(--gold); }
+    .main-nav a.active::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 100%; height: 2px; background: var(--gold); }
+    .header-cta { display: flex; gap: 15px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; background: transparent; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s ease; cursor: pointer; }
+    .btn:hover { background: var(--gold); color: var(--black); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,175,55,0.3); }
+    .btn-filled { background: var(--gold); color: var(--black); }
+    .btn-filled:hover { background: var(--gold-light); border-color: var(--gold-light); }
+    .btn-large { padding: 18px 40px; font-size: 13px; }
+    
+    .page-hero { position: relative; min-height: 60vh; display: flex; align-items: center; padding: 180px 40px 100px; background: radial-gradient(circle at 30% 50%, rgba(212,175,55,0.15) 0%, transparent 50%), var(--black); overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 0.3; }
+    .hero-content { max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-content h1 { font-size: 64px; font-weight: 600; line-height: 1.1; margin-bottom: 25px; background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-subtitle { font-size: 14px; color: var(--gold); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; font-weight: 600; }
+    .hero-description { font-size: 18px; color: var(--text-muted); max-width: 800px; line-height: 1.8; }
+    
+    .section { padding: 120px 40px; position: relative; }
+    .section-dark { background: var(--dark-gray); }
+    .section-black { background: var(--black); }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 70px; }
+    .section-label { font-size: 13px; color: var(--gold); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; font-weight: 600; }
+    .section-title { font-size: 48px; font-weight: 600; color: var(--text); margin-bottom: 25px; line-height: 1.2; }
+    .section-subtitle { font-size: 17px; color: var(--text-muted); max-width: 800px; margin: 0 auto; line-height: 1.8; }
+    
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 100px; }
+    .story-content h2 { font-size: 42px; margin-bottom: 25px; line-height: 1.2; }
+    .story-content p { color: var(--text-muted); font-size: 16px; line-height: 1.9; margin-bottom: 20px; }
+    .story-image { position: relative; }
+    .story-image img { width: 100%; border-radius: 15px; border: 2px solid rgba(212,175,55,0.2); }
+    .story-image::before { content: ''; position: absolute; top: -20px; right: -20px; width: 100%; height: 100%; border: 2px solid var(--gold); border-radius: 15px; z-index: -1; }
+    
+    .mv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .mv-card { background: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, transparent 100%); border: 1px solid rgba(212,175,55,0.2); border-radius: 15px; padding: 50px 40px; text-align: center; transition: all 0.3s ease; }
+    .mv-card:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 20px 40px rgba(212,175,55,0.15); }
+    .mv-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; font-size: 32px; color: var(--black); }
+    .mv-card h3 { font-size: 26px; margin-bottom: 20px; }
+    .mv-card p { color: var(--text-muted); font-size: 15px; line-height: 1.8; }
+    
+    .values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .value-item { display: flex; align-items: flex-start; gap: 25px; padding: 35px; background: rgba(255,255,255,0.03); border-radius: 15px; border-left: 4px solid var(--gold); transition: all 0.3s ease; }
+    .value-item:hover { background: rgba(212,175,55,0.05); transform: translateX(10px); }
+    .value-icon { width: 60px; height: 60px; background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 24px; flex-shrink: 0; }
+    .value-text h3 { font-size: 22px; margin-bottom: 12px; }
+    .value-text p { color: var(--text-muted); font-size: 15px; line-height: 1.8; }
+    
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .team-card { background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; overflow: hidden; transition: all 0.3s ease; }
+    .team-card:hover { transform: translateY(-10px); border-color: rgba(212,175,55,0.4); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .team-image { height: 350px; overflow: hidden; position: relative; }
+    .team-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .team-card:hover .team-image img { transform: scale(1.1); }
+    .team-info { padding: 30px; }
+    .team-info h3 { font-size: 24px; margin-bottom: 8px; }
+    .team-info .position { color: var(--gold); font-size: 14px; letter-spacing: 1px; margin-bottom: 15px; }
+    .team-info p { color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+    
+    .timeline { position: relative; max-width: 1000px; margin: 0 auto; }
+    .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(212,175,55,0.3); transform: translateX(-50%); }
+    .timeline-item { display: flex; margin-bottom: 60px; position: relative; }
+    .timeline-item:nth-child(odd) { flex-direction: row; }
+    .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+    .timeline-content { width: 45%; padding: 30px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; }
+    .timeline-item:nth-child(odd) .timeline-content { margin-right: auto; }
+    .timeline-item:nth-child(even) .timeline-content { margin-left: auto; }
+    .timeline-dot { position: absolute; left: 50%; top: 30px; width: 20px; height: 20px; background: var(--gold); border-radius: 50%; transform: translateX(-50%); border: 4px solid var(--black); }
+    .timeline-year { color: var(--gold); font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .timeline-content h3 { font-size: 22px; margin-bottom: 12px; }
+    .timeline-content p { color: var(--text-muted); font-size: 15px; line-height: 1.7; }
+    
+    .site-footer { background: var(--dark-gray); padding: 100px 40px 40px; border-top: 1px solid rgba(212,175,55,0.1); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+    .footer-col h4 { color: var(--gold); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px; font-weight: 600; }
+    .footer-col p, .footer-col a { color: var(--text-muted); font-size: 14px; line-height: 2.2; text-decoration: none; display: block; transition: color 0.3s ease; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 13px; }
+    .social-links { display: flex; gap: 20px; }
+    .social-links a { width: 40px; height: 40px; background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 16px; transition: all 0.3s ease; }
+    .social-links a:hover { background: var(--gold); color: var(--black); transform: translateY(-3px); }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+      .mobile-menu-toggle { display: flex; }
+      .main-nav, .header-cta .btn { display: none; }
+      .mobile-nav, .mobile-overlay { display: block; }
+      .story-grid, .values-grid, .team-grid, .mv-grid { grid-template-columns: 1fr; }
+      .hero-content h1 { font-size: 48px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .timeline::before { left: 0; }
+      .timeline-item { flex-direction: row !important; }
+      .timeline-content { width: 85%; margin-left: 40px !important; }
+      .timeline-dot { left: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .site-header { padding: 15px 0; }
+      .nav-container { padding: 0 20px; }
+      .logo-text span:first-child { font-size: 20px; }
+      .logo-icon { width: 40px; height: 40px; font-size: 20px; }
+      .page-hero { padding: 120px 20px 60px; min-height: auto; }
+      .hero-content h1 { font-size: 32px; line-height: 1.2; }
+      .hero-description { font-size: 15px; }
+      .section { padding: 60px 20px; }
+      .section-title { font-size: 28px; }
+      .section-label { font-size: 11px; letter-spacing: 3px; }
+      .story-grid { gap: 40px; }
+      .story-content h2 { font-size: 28px; text-align: center; }
+      .story-content > .section-label { text-align: center; display: block; }
+      .story-image { order: -1; }
+      .story-image img { border-radius: 50%; width: 280px; height: 280px; object-fit: cover; margin: 0 auto; display: block; }
+      .story-image::before { display: none; }
+      .values-grid { gap: 20px; }
+      .value-item { padding: 25px; }
+      .team-grid { gap: 30px; }
+      .team-image { height: 300px; }
+      .mv-grid { gap: 30px; }
+      .mv-card { padding: 40px 30px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size: 28px; }
+      .section-title { font-size: 24px; }
+      .btn { padding: 12px 24px; font-size: 11px; }
+      .btn-large { padding: 15px 30px; }
+      .story-image img { width: 240px; height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="minerals.html">Minerals</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="markets.html">Markets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="btn btn-filled" style="margin-top: 20px;">Investor Relations</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header class="site-header" id="header">
+    <nav class="nav-container">
+      <div class="logo">
+        <img class="brand-logo" src="images/logoo.png" alt="Akin Minerals logo" style="height: 48px; width: auto;">
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <ul class="main-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="minerals.html">Minerals</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="markets.html">Markets</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="header-cta">
+        <a href="contact.html" class="btn btn-filled">
+          <i class="fas fa-briefcase"></i> Investor Relations
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">About Akin Minerals</p>
+      <h1>Pioneering Africa's Mining Renaissance</h1>
+      <p class="hero-description">
+        For over two decades, Akin Minerals has been at the forefront of ethical gold extraction and mineral trading across East Africa. Our commitment to excellence, transparency, and sustainable practices has established us as the region's most trusted mining partner.
+      </p>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-content">
+          <p class="section-label">Our Story</p>
+          <h2>Building Africa's Golden Legacy</h2>
+          <p>
+            Founded in the early 2000s in the mineral-rich heart of the Democratic Republic of Congo, Akin Minerals began with a singular vision: to transform Africa's vast mineral wealth into a force for economic development and global prosperity. What started as a modest mining operation has evolved into a pan-African mining corporation with strategic operations spanning five countries.
+          </p>
+          <p>
+            Our founders recognized early on that Africa's mineral resources represented not just economic opportunity, but the potential to revolutionize communities, create sustainable livelihoods, and establish the continent as a premier source of responsibly sourced precious metals. This vision continues to drive everything we do.
+          </p>
+          <p>
+            Today, we operate some of East Africa's most productive gold mines, maintain state-of-the-art smelting facilities in Uganda, and have established strategic trading offices in Dubai to serve our global clientele. Our monthly production exceeds 100 kilograms of refined gold, making us one of the region's most significant contributors to the international gold market.
+          </p>
+        </div>
+        <div class="story-image">
+          <img src="https://www.canadianminingjournal.com/wp-content/uploads/2024/05/artinal-gold-mining-africa.jpeg" alt="Mining Operations">
+        </div>
+      </div>
+
+      <div class="story-grid" style="direction: rtl;">
+        <div class="story-content" style="direction: ltr;">
+          <p class="section-label">Our Approach</p>
+          <h2>Integrated Excellence Across the Value Chain</h2>
+          <p>
+            Unlike traditional mining companies that focus on a single aspect of the mineral value chain, Akin Minerals has built a fully integrated operation that spans exploration, extraction, processing, refining, and international distribution. This vertical integration gives us unprecedented control over quality, cost, and delivery timelines.
+          </p>
+          <p>
+            Our extraction operations utilize modern mining techniques combined with deep local knowledge of geological formations. We employ advanced geological surveying, responsible extraction methods, and cutting-edge processing technologies to maximize yield while minimizing environmental impact.
+          </p>
+          <p>
+            Our smelting facilities in Uganda represent the pinnacle of gold refining technology in East Africa. Equipped with the latest assaying and purification equipment, we achieve 99.99% purity levels that meet or exceed international standards. Each batch undergoes rigorous testing and certification before reaching our clients.
+          </p>
+        </div>
+        <div class="story-image" style="direction: ltr;">
+          <img src="https://media.istockphoto.com/id/2216206760/photo/mining-in-congo.jpg?s=612x612&w=0&k=20&c=SoODqbkZZhdQzzuozgf2yXUEMqzfrWgMS01DVYeMhEQ=" alt="Gold Refining">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Vision Values -->
+  <section class="section section-black">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Our Foundation</p>
+        <h2 class="section-title">Mission, Vision & Values</h2>
+        <p class="section-subtitle">
+          The principles that guide our operations and define our commitment to excellence
+        </p>
+      </div>
+
+      <div class="mv-grid">
+        <div class="mv-card">
+          <div class="mv-icon">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <h3>Our Mission</h3>
+          <p>
+            To responsibly extract and deliver Africa's precious minerals to global markets while creating sustainable economic value for our stakeholders, communities, and partners through ethical practices, operational excellence, and unwavering commitment to quality.
+          </p>
+        </div>
+        <div class="mv-card">
+          <div class="mv-icon">
+            <i class="fas fa-eye"></i>
+          </div>
+          <h3>Our Vision</h3>
+          <p>
+            To be recognized as Africa's most trusted and innovative mining corporation, setting the global standard for responsible mineral extraction, and establishing the continent as the premier source of ethically sourced precious metals for generations to come.
+          </p>
+        </div>
+        <div class="mv-card">
+          <div class="mv-icon">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3>Our Promise</h3>
+          <p>
+            Every transaction, every partnership, and every ounce of gold we deliver is backed by our unwavering commitment to transparency, integrity, and excellence. We promise to operate with the highest ethical standards and deliver exceptional value to all stakeholders.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">What We Stand For</p>
+        <h2 class="section-title">Our Core Values</h2>
+        <p class="section-subtitle">
+          The principles that define our culture and guide every decision we make
+        </p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div class="value-text">
+            <h3>Integrity & Transparency</h3>
+            <p>We conduct all business with absolute honesty and transparency. Every transaction is documented, every process is traceable, and every commitment is honored. Our reputation is built on trust, and we protect it through unwavering ethical standards.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">
+            <i class="fas fa-award"></i>
+          </div>
+          <div class="value-text">
+            <h3>Operational Excellence</h3>
+            <p>We pursue perfection in every aspect of our operations. From geological exploration to final delivery, we apply the highest standards of quality, efficiency, and precision. Continuous improvement is not just a goal—it's our culture.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <div class="value-text">
+            <h3>Sustainable Responsibility</h3>
+            <p>We are committed to responsible mining practices that protect the environment and benefit local communities. Our operations minimize ecological impact, create sustainable livelihoods, and contribute to the long-term development of the regions where we operate.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="value-text">
+            <h3>Partnership & Collaboration</h3>
+            <p>We believe in the power of strong partnerships. We work closely with governments, communities, suppliers, and clients to create mutual value. Our success is measured not just by our profits, but by the prosperity we help create for all stakeholders.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <div class="value-text">
+            <h3>Innovation & Adaptability</h3>
+            <p>We embrace innovation in mining technology, processing methods, and business practices. We continuously seek better ways to extract, refine, and deliver minerals while adapting to changing market conditions and evolving client needs.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">
+            <i class="fas fa-globe-africa"></i>
+          </div>
+          <div class="value-text">
+            <h3>African Excellence</h3>
+            <p>We are proud of our African heritage and committed to showcasing the continent's potential. We demonstrate that African companies can compete at the highest global levels while maintaining their unique identity and contributing to continental development.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership Team -->
+  <section class="section section-black">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Our Leadership</p>
+        <h2 class="section-title">Executive Team</h2>
+        <p class="section-subtitle">
+          Experienced leaders driving Akin Minerals' vision and growth
+        </p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-image">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.GYjl_7ABjoUalOiCHo1UogAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="CEO">
+          </div>
+          <div class="team-info">
+            <h3>Chief Executive Officer</h3>
+            <p class="position">Founder & CEO</p>
+            <p>Visionary leader with over 25 years of experience in African mining operations. Expert in strategic partnerships and international trade negotiations.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-image">
+            <img src="https://img.freepik.com/premium-photo/man-suit-tie-is-wearing-suit_1026065-52537.jpg" alt="COO">
+          </div>
+          <div class="team-info">
+            <h3>Chief Operations Officer</h3>
+            <p class="position">Operations Director</p>
+            <p>Seasoned mining executive with expertise in large-scale extraction operations and supply chain management across multiple African countries.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-image">
+            <img src="https://th.bing.com/th/id/R.15d72c7b401dfd92cef82ead781f5c91?rik=QIuymAY4xJPTMg&riu=http%3a%2f%2ffuckingyoung.es%2fwp-content%2fuploads%2f2017%2f04%2fGivenchy-FW17-Tuxedo-Capsule-Collection_fy4.jpg&ehk=ZU4p5WoUuGMzzNtH2FAfkJHugMjq4OocIPZ2NjlIHOc%3d&risl=&pid=ImgRaw&r=0" alt="CFO">
+          </div>
+          <div class="team-info">
+            <h3>Chief Financial Officer</h3>
+            <p class="position">Finance Director</p>
+            <p>Financial strategist with extensive experience in commodity trading, investment structuring, and international finance in emerging markets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Timeline -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Our Journey</p>
+        <h2 class="section-title">Milestones & Achievements</h2>
+        <p class="section-subtitle">
+          Two decades of growth, innovation, and excellence
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-year">2003</div>
+            <h3>Foundation in DRC</h3>
+            <p>Akin Minerals established in Democratic Republic of Congo with initial gold exploration licenses and small-scale mining operations.</p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-year">2008</div>
+            <h3>Uganda Expansion</h3>
+            <p>Opened regional headquarters in Kampala, Uganda and established first smelting facility with capacity to process 50kg monthly.</p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-year">2012</div>
+            <h3>Tanzania Operations</h3>
+            <p>Acquired mining concessions in Tanzania's gold-rich regions and expanded extraction capabilities to multiple sites.</p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-year">2016</div>
+            <h3>Kenya Logistics Hub</h3>
+            <p>Established Nairobi office as strategic logistics center for East African distribution and international shipping coordination.</p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-year">2019</div>
+            <h3>Dubai Trading Office</h3>
+            <p>Opened Dubai office to serve Middle Eastern and Asian markets, establishing direct relationships with major international buyers.</p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-year">2023</div>
+            <h3>100kg Monthly Milestone</h3>
+            <p>Achieved consistent monthly production of 100+ kilograms of refined gold, establishing position as regional market leader.</p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section section-black">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+        <p class="section-label">Partner With Us</p>
+        <h2 class="section-title">Join Africa's Mining Success Story</h2>
+        <p style="color: var(--text-muted); font-size: 17px; line-height: 1.8; margin-bottom: 40px;">
+          Whether you're seeking investment opportunities, supply partnerships, or strategic collaboration, Akin Minerals offers unparalleled access to Africa's precious metal resources with the security and professionalism you expect.
+        </p>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+          <a href="contact.html" class="btn btn-filled btn-large">
+            <i class="fas fa-handshake"></i> Become a Partner
+          </a>
+          <a href="products.html" class="btn btn-large">
+            <i class="fas fa-gem"></i> Explore Products
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Akin Minerals (E.A) Ltd</h4>
+          <p>Leading gold extraction and mineral trading company operating across East Africa with strategic presence in Dubai.</p>
+          <p style="margin-top: 20px;"><strong>Headquarters:</strong><br>Democratic Republic of Congo</p>
+          <p><strong>Regional Office:</strong><br>Plot 12A, Acacia Avenue, Kololo<br>Kampala, Uganda</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="products.html">Products</a>
+          <a href="minerals.html">Minerals</a>
+          <a href="services.html">Services</a>
+        </div>
+        <div class="footer-col">
+          <h4>Investor Relations</h4>
+          <a href="contact.html">Partnership Opportunities</a>
+          <a href="contact.html">Off-take Agreements</a>
+          <a href="contact.html">Joint Ventures</a>
+          <a href="contact.html">Direct Investment</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p><i class="fas fa-phone"></i> +256 753 510 570</p>
+          <p><i class="fab fa-whatsapp"></i> +256 753 510 570</p>
+          <p><i class="fas fa-envelope"></i> investors@akinminerals.com</p>
+          <p><i class="fas fa-envelope"></i> sales@akinminerals.com</p>
+          <div class="social-links" style="margin-top: 20px;">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Akin Minerals (E.A) Ltd. All Rights Reserved.</p>
+        <p>Licensed Mining Operator | LBMA Associate</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    function toggleMenu() {
+      mobileMenuToggle.classList.toggle('active');
+      mobileNav.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+      document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+    }
+
+    mobileMenuToggle.addEventListener('click', toggleMenu);
+    mobileOverlay.addEventListener('click', toggleMenu);
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        toggleMenu();
+      });
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Trade Desk | Akin Minerals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+/* inlined styles (trimmed in patch) */
+:root{--bg:#090909;--gold:#D4AF37}
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg)}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell">
+      <a class="brand" href="index.html"><span class="brand-mark"></span><span>AKIN<small>MINERALS</small></span></a>
+      <button class="mobile-toggle" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="delivery.html">Shipping</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn light active" href="trade-desk.html"><i class="fa-brands fa-whatsapp"></i> Trade Desk</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <img src="images/ne15.png" alt="Akin Minerals trade desk and confidential deal flow">
+      <div class="container page-copy reveal">
+        <p class="eyebrow">Trade desk</p>
+        <h1 class="display">Confidential sourcing and execution for serious counterparties.</h1>
+        <p class="lead">Our trade team supports high-value conversations around gold sourcing, secured delivery, refining partners and institutional procurement.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-layout">
+        <div class="section-copy reveal">
+          <p class="eyebrow">Private engagements</p>
+          <h2 class="section-title">A discreet desk for verified gold, bullion and mineral programs.</h2>
+          <p class="lead">We work with refiners, manufacturers, sovereign-focused counterparties, trading houses and family offices that require speed, discretion and established execution.</p>
+        </div>
+        <div class="card-surface reveal">
+          <p class="lead">Please share your requirements, quantity range, destination and preferred timing for a response from our trade team.</p>
+          <div class="hero-actions" style="margin-top: 24px;">
+            <a class="btn gold" href="https://wa.me/256753510570?text=Hello%20Akin%20Minerals%2C%20I%20would%20like%20to%20discuss%20a%20trade%20proposal." target="_blank">Open WhatsApp Trade Desk</a>
+            <a class="btn ghost" href="contact.html">Email Inquiry Form</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark"></span><span>AKIN<small>MINERALS</small></span></a>
+        <p style="margin-top: 20px; color: rgba(248,245,238,0.72);">A premium East African mining, refining and commodity trading institution.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="delivery.html">Shipping</a>
+      </div>
+      <div>
+        <h4>Markets</h4>
+        <a href="products.html">Gold</a>
+        <a href="products.html">Strategic minerals</a>
+        <a href="trade-desk.html">Trade desk</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Kampala, Uganda</p>
+        <p>Dubai, UAE</p>
+        <a href="contact.html">Global offices</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Akin Minerals. All rights reserved.</span>
+      <span>Licensed mining. Responsible sourcing. Global delivery.</span>
+    </div>
+  </footer>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const shell = document.querySelector('.nav-shell');
+    const toggle = document.querySelector('.mobile-toggle');
+    if (toggle && shell) toggle.addEventListener('click', () => shell.classList.toggle('open'));
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('[data-panel]').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = document.querySelector(`[data-panel="${btn.dataset.tab}"]`);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
+  });
+  </script>
+</body>
+</html>

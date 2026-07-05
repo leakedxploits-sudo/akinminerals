@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Our Products | Akin Minerals - Premium Gold & Bullion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --gold: #D4AF37; --gold-light: #F4E8C1; --gold-dark: #AA8C2C; --black: #0a0a0a; --dark-gray: #111111; --text: #ffffff; --text-muted: #888888; }
+    body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+    
+    /* Mobile Menu */
+    .mobile-menu-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 5px; z-index: 1001; }
+    .mobile-menu-toggle span { display: block; width: 25px; height: 2px; background: var(--gold); transition: all 0.3s ease; }
+    .mobile-menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .mobile-menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .mobile-menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+    .mobile-nav { display: none; position: fixed; top: 0; left: -100%; width: 80%; max-width: 400px; height: 100vh; background: rgba(10,10,10,0.98); backdrop-filter: blur(20px); z-index: 999; padding: 100px 40px 40px; transition: left 0.3s ease; border-right: 1px solid rgba(212,175,55,0.2); }
+    .mobile-nav.active { left: 0; }
+    .mobile-nav ul { list-style: none; }
+    .mobile-nav li { margin-bottom: 25px; }
+    .mobile-nav a { color: var(--text); text-decoration: none; font-size: 16px; font-weight: 500; letter-spacing: 1px; display: block; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); transition: color 0.3s ease; }
+    .mobile-nav a:hover, .mobile-nav a.active { color: var(--gold); }
+    .mobile-nav .btn { margin-top: 30px; width: 100%; justify-content: center; }
+    .mobile-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 998; opacity: 0; transition: opacity 0.3s ease; }
+    .mobile-overlay.active { opacity: 1; }
+    
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 0; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(212,175,55,0.1); }
+    .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 15px; }
+    .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 24px; color: var(--black); }
+    .logo-text span:first-child { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600; color: var(--gold); letter-spacing: 2px; }
+    .logo-text span:last-child { font-size: 10px; color: var(--text-muted); letter-spacing: 3px; text-transform: uppercase; }
+    .main-nav { display: flex; gap: 30px; list-style: none; }
+    .main-nav a { color: var(--text); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s; }
+    .main-nav a:hover, .main-nav a.active { color: var(--gold); }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; background: transparent; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; cursor: pointer; }
+    .btn:hover { background: var(--gold); color: var(--black); }
+    .btn-filled { background: var(--gold); color: var(--black); }
+    .btn-filled:hover { background: var(--gold-light); }
+    .page-hero { padding: 180px 40px 100px; background: radial-gradient(circle at 30% 50%, rgba(212,175,55,0.1), transparent 50%), var(--black); text-align: center; }
+    .page-hero h1 { font-size: 56px; color: var(--gold); margin-bottom: 20px; }
+    .page-hero p { color: var(--text-muted); font-size: 18px; max-width: 800px; margin: 0 auto; }
+    .section { padding: 100px 40px; }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .section-label { font-size: 13px; color: var(--gold); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; font-weight: 600; text-align: center; }
+    .section-title { font-size: 42px; text-align: center; margin-bottom: 60px; }
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .product-card { background: linear-gradient(135deg, rgba(212,175,55,0.05), rgba(255,255,255,0.02)); border: 1px solid rgba(212,175,55,0.15); border-radius: 15px; overflow: hidden; transition: all 0.3s; }
+    .product-card:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 20px 40px rgba(212,175,55,0.1); }
+    .product-img { height: 350px; overflow: hidden; }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .product-card:hover .product-img img { transform: scale(1.05); }
+    .product-info { padding: 40px; }
+    .product-info h3 { font-size: 28px; margin-bottom: 15px; }
+    .product-info p { color: var(--text-muted); margin-bottom: 25px; line-height: 1.8; }
+    .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+    .spec { padding: 12px; background: rgba(0,0,0,0.3); border-left: 3px solid var(--gold); border-radius: 5px; }
+    .spec strong { display: block; color: var(--gold); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+    .spec span { font-size: 14px; }
+    .investment-banner { background: linear-gradient(135deg, rgba(212,175,55,0.1), transparent); border: 1px solid rgba(212,175,55,0.2); border-radius: 20px; padding: 60px; text-align: center; margin-top: 80px; }
+    .investment-banner h2 { font-size: 36px; margin-bottom: 20px; }
+    .investment-banner p { color: var(--text-muted); font-size: 16px; max-width: 700px; margin: 0 auto 30px; }
+    .site-footer { background: var(--dark-gray); padding: 80px 40px 40px; border-top: 1px solid rgba(212,175,55,0.1); text-align: center; color: var(--text-muted); font-size: 14px; }
+    
+    /* Product Tabs */
+    .products-tabs { display: flex; gap: 15px; justify-content: center; margin-bottom: 60px; flex-wrap: wrap; }
+    .tab-btn { padding: 15px 35px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); color: var(--text-muted); cursor: pointer; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; transition: all 0.3s ease; font-weight: 500; }
+    .tab-btn.active, .tab-btn:hover { background: rgba(212,175,55,0.15); border-color: var(--gold); color: var(--gold); }
+    
+    @media (max-width: 1024px) {
+      .mobile-menu-toggle { display: flex; }
+      .main-nav, .header-cta .btn { display: none; }
+      .mobile-nav, .mobile-overlay { display: block; }
+      .product-grid { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 768px) {
+      .site-header { padding: 15px 0; }
+      .nav-container { padding: 0 20px; }
+      .logo-text span:first-child { font-size: 20px; }
+      .logo-icon { width: 40px; height: 40px; font-size: 20px; }
+      .page-hero { padding: 120px 20px 60px; }
+      .page-hero h1 { font-size: 32px; }
+      .page-hero p { font-size: 15px; }
+      .section { padding: 60px 20px; }
+      .section-title { font-size: 28px; }
+      .section-label { font-size: 11px; letter-spacing: 3px; }
+      .product-grid { gap: 30px; }
+      .product-img { height: 280px; }
+      .product-info { padding: 30px 25px; }
+      .product-info h3 { font-size: 22px; }
+      .product-info p { font-size: 14px; }
+      .specs { grid-template-columns: 1fr; gap: 10px; }
+      .spec { padding: 10px; }
+      .products-tabs { gap: 10px; margin-bottom: 40px; }
+      .tab-btn { padding: 12px 25px; font-size: 12px; flex: 1; max-width: 150px; }
+      .investment-banner { padding: 40px 25px; }
+      .investment-banner h2 { font-size: 26px; }
+      .investment-banner p { font-size: 14px; }
+      .btn { padding: 12px 24px; font-size: 11px; }
+    }
+    
+    @media (max-width: 480px) {
+      .page-hero h1 { font-size: 28px; }
+      .product-img { height: 250px; }
+      .tab-btn { padding: 10px 20px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="minerals.html">Minerals</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="markets.html">Markets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="btn btn-filled" style="margin-top: 20px;">Investor Relations</a></li>
+    </ul>
+  </nav>
+
+  <header class="site-header">
+    <nav class="nav-container">
+      <div class="logo"><img class="brand-logo" src="images/logoo.png" alt="Akin Minerals logo" style="height: 48px; width: auto;"></div>
+      <ul class="main-nav">
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="products.html" class="active">Products</a></li><li><a href="minerals.html">Minerals</a></li><li><a href="services.html">Services</a></li><li><a href="markets.html">Markets</a></li><li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="btn btn-filled">Investor Relations</a>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <p class="section-label">Our Portfolio</p>
+    <h1>Premium Gold & Bullion Products</h1>
+    <p>Direct from our licensed extraction sites in the DRC and refined in our state-of-the-art Ugandan facilities. We offer institutional-grade gold for high-stake, funded international deals.</p>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="products-tabs">
+        <button class="tab-btn active">Gold Bars</button>
+        <button class="tab-btn">Silver Bars</button>
+      </div>
+      
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img"><img src="https://refineddubai.com/images/large/exploring-the-cost-of-gold-bullion-glistening-gold-bullion-bars_10_27_2025_4815073a-aee5-4d52-9a97-8ecce8906e15.webp" alt="Refined Gold Bars"></div>
+          <div class="product-info">
+            <h3>Refined Gold Bullion (99.99%)</h3>
+            <p>Our flagship investment-grade product. Smelted and refined to 24-karat perfection, serialized, and fully certified. Ideal for institutional investors, central banks, and high-net-worth portfolios.</p>
+            <div class="specs">
+              <div class="spec"><strong>Purity</strong><span>99.99% (24K)</span></div>
+              <div class="spec"><strong>Format</strong><span>1kg, 12.5kg (400oz)</span></div>
+              <div class="spec"><strong>Origin</strong><span>DRC / Uganda</span></div>
+              <div class="spec"><strong>Capacity</strong><span>100kg+ Monthly</span></div>
+            </div>
+            <a href="contact.html" class="btn">Request FCO</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img"><img src="https://goldture.com/wp-content/uploads/2025/04/gold_germanium_alloy_characteristics-1.jpg" alt="Gold Dore Bars"></div>
+          <div class="product-info">
+            <h3>Gold Dore Bars</h3>
+            <p>Semi-pure gold-silver alloy bars directly from our extraction sites. Perfect for international refiners and buyers looking for high-volume, cost-effective procurement with immediate export availability.</p>
+            <div class="specs">
+              <div class="spec"><strong>Purity</strong><span>92% - 96% Au</span></div>
+              <div class="spec"><strong>Weight</strong><span>Custom casting</span></div>
+              <div class="spec"><strong>Assay</strong><span>Pre-export certified</span></div>
+              <div class="spec"><strong>Terms</strong><span>CIF / FOB</span></div>
+            </div>
+            <a href="contact.html" class="btn">Request FCO</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img"><img src="https://th.bing.com/th/id/R.708f41b9506b16239a337ef9dfd7aa21?rik=Kf0rV7P4UChHXg&riu=http%3a%2f%2fwww.countrykitchensa.com%2fcatalog%2fimages%2fab%2fau-586105.jpg&ehk=nhl6hAVDUVYOPg1xSBVP3y89zlrZG2%2b5UHozduUNCck%3d&risl=&pid=ImgRaw&r=0" alt="Raw Gold Dust"></div>
+          <div class="product-info">
+            <h3>Raw Gold Dust & Alluvial Gold</h3>
+            <p>Naturally occurring alluvial gold dust sourced from our licensed riverbed and underground mining concessions. Highly sought after by specialized refiners and boutique jewelers.</p>
+            <div class="specs">
+              <div class="spec"><strong>Purity</strong><span>85% - 92% Au</span></div>
+              <div class="spec"><strong>Form</strong><span>Fine Dust / Nuggets</span></div>
+              <div class="spec"><strong>Packaging</strong><span>Secure, sealed drums</span></div>
+              <div class="spec"><strong>Volume</strong><span>Bulk tonnage available</span></div>
+            </div>
+            <a href="contact.html" class="btn">Request FCO</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img"><img src="https://goldnuggetsforsale.com/images/gold-nuggets-J154ccc.jpg" alt="Gold Nuggets"></div>
+          <div class="product-info">
+            <h3>Premium Gold Nuggets</h3>
+            <p>Collector-grade and high-purity natural gold nuggets. Meticulously extracted, cleaned, and documented. Perfect for private collectors, museums, and premium jewelry manufacturers.</p>
+            <div class="specs">
+              <div class="spec"><strong>Purity</strong><span>90% - 95% Au</span></div>
+              <div class="spec"><strong>Size</strong><span>5g to 500g+ pieces</span></div>
+              <div class="spec"><strong>Certification</strong><span>Origin documented</span></div>
+              <div class="spec"><strong>Availability</strong><span>Limited monthly batches</span></div>
+            </div>
+            <a href="contact.html" class="btn">Request FCO</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="investment-banner">
+        <h2>Seeking High-Stake, Funded Buyers</h2>
+        <p>Akin Minerals operates on a strict, professional mandate basis. We engage exclusively with verified, funded buyers and institutional partners capable of handling high-volume, high-value transactions. All deals are backed by secure logistics and full governmental legalization.</p>
+        <a href="contact.html" class="btn btn-filled btn-large">Submit Buyer Mandate (ICPO)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 Akin Minerals (E.A) Ltd. | Licensed Mining Operator | LBMA Standards</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    function toggleMenu() {
+      mobileMenuToggle.classList.toggle('active');
+      mobileNav.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+      document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+    }
+
+    mobileMenuToggle.addEventListener('click', toggleMenu);
+    mobileOverlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', () => { toggleMenu(); });
+    });
+
+    // Tab Functionality
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

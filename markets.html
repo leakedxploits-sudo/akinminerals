@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | Akin Minerals - Extraction, Smelting & Legalization</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --gold: #D4AF37; --gold-light: #F4E8C1; --gold-dark: #AA8C2C; --black: #0a0a0a; --dark-gray: #111111; --text: #ffffff; --text-muted: #888888; }
+    body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--text); line-height: 1.6; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 0; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(212,175,55,0.1); }
+    .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 15px; }
+    .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 24px; color: var(--black); }
+    .logo-text span:first-child { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600; color: var(--gold); letter-spacing: 2px; }
+    .logo-text span:last-child { font-size: 10px; color: var(--text-muted); letter-spacing: 3px; text-transform: uppercase; }
+    .main-nav { display: flex; gap: 30px; list-style: none; }
+    .main-nav a { color: var(--text); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s; }
+    .main-nav a:hover, .main-nav a.active { color: var(--gold); }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; background: transparent; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; cursor: pointer; }
+    .btn:hover { background: var(--gold); color: var(--black); }
+    .btn-filled { background: var(--gold); color: var(--black); }
+    .page-hero { padding: 180px 40px 100px; background: radial-gradient(circle at 50% 50%, rgba(212,175,55,0.1), transparent 50%), var(--black); text-align: center; }
+    .page-hero h1 { font-size: 56px; color: var(--gold); margin-bottom: 20px; }
+    .page-hero p { color: var(--text-muted); font-size: 18px; max-width: 800px; margin: 0 auto; }
+    .section { padding: 100px 40px; }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .section-label { font-size: 13px; color: var(--gold); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; font-weight: 600; text-align: center; }
+    .section-title { font-size: 42px; text-align: center; margin-bottom: 60px; }
+    .services-list { display: grid; grid-template-columns: 1fr; gap: 30px; max-width: 1000px; margin: 0 auto; }
+    .service-item { display: flex; gap: 40px; background: linear-gradient(135deg, rgba(212,175,55,0.05), transparent); border: 1px solid rgba(212,175,55,0.15); border-radius: 15px; padding: 50px; align-items: center; transition: all 0.3s; }
+    .service-item:hover { border-color: var(--gold); transform: translateX(10px); }
+    .service-num { font-size: 64px; font-weight: 700; color: rgba(212,175,55,0.2); line-height: 1; font-family: 'Playfair Display', serif; min-width: 80px; }
+    .service-content h3 { font-size: 28px; margin-bottom: 15px; color: var(--gold-light); }
+    .service-content p { color: var(--text-muted); font-size: 16px; line-height: 1.8; margin-bottom: 20px; }
+    .service-features { display: flex; gap: 20px; flex-wrap: wrap; }
+    .service-features span { font-size: 13px; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+    .service-features span i { font-size: 10px; }
+    .site-footer { background: var(--dark-gray); padding: 80px 40px 40px; border-top: 1px solid rgba(212,175,55,0.1); text-align: center; color: var(--text-muted); font-size: 14px; }
+    @media (max-width: 768px) { .service-item { flex-direction: column; gap: 20px; padding: 30px; } .page-hero h1 { font-size: 36px; } .main-nav { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-container">
+      <div class="logo"><img class="brand-logo" src="images/logoo.png" alt="Akin Minerals logo" style="height: 48px; width: auto;"></div>
+      <ul class="main-nav">
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="products.html">Products</a></li><li><a href="minerals.html">Minerals</a></li><li><a href="services.html" class="active">Services</a></li><li><a href="markets.html">Markets</a></li><li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="btn btn-filled">Investor Relations</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <p class="section-label">Our Capabilities</p>
+    <h1>End-to-End Mining & Trade Services</h1>
+    <p>From the depths of the earth to the vaults of international banks. We provide a fully integrated, legally compliant, and secure value chain for high-stake mineral transactions.</p>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="services-list">
+        
+        <div class="service-item">
+          <div class="service-num">01</div>
+          <div class="service-content">
+            <h3>Exploration & Extraction</h3>
+            <p>We utilize advanced geological surveying and modern mining techniques to locate and extract high-yield mineral deposits. Our operations in the DRC, Uganda, and Tanzania are fully licensed and equipped with heavy machinery for both open-pit and underground extraction.</p>
+            <div class="service-features">
+              <span><i class="fas fa-check"></i> Geological Surveying</span>
+              <span><i class="fas fa-check"></i> Heavy Machinery Fleet</span>
+              <span><i class="fas fa-check"></i> Underground & Open Pit</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-num">02</div>
+          <div class="service-content">
+            <h3>Smelting & Refining</h3>
+            <p>Our state-of-the-art smelting facilities in Uganda transform raw dore bars and dust into investment-grade bullion. We achieve 99.99% purity levels, meeting LBMA standards, ensuring our product is ready for the global financial market.</p>
+            <div class="service-features">
+              <span><i class="fas fa-check"></i> 99.99% Purity Output</span>
+              <span><i class="fas fa-check"></i> LBMA Standards</span>
+              <span><i class="fas fa-check"></i> Serial Numbering</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-num">03</div>
+          <div class="service-content">
+            <h3>Assaying & Certification</h3>
+            <p>Transparency is paramount. Every shipment is independently assayed by certified laboratories. We provide comprehensive documentation, including Certificates of Origin, Assay Reports, and Export Permits, guaranteeing the authenticity and purity of our minerals.</p>
+            <div class="service-features">
+              <span><i class="fas fa-check"></i> Independent Assaying</span>
+              <span><i class="fas fa-check"></i> Certificate of Origin</span>
+              <span><i class="fas fa-check"></i> Full Chain of Custody</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-num">04</div>
+          <div class="service-content">
+            <h3>Legalization & Government Compliance</h3>
+            <p>We maintain exceptional relationships with all regulatory bodies. We handle the complete legalization process, including taxes, royalties, and export clearances with the Ministry of Mines in DRC, Uganda, Kenya, and Tanzania, ensuring zero legal friction for our buyers.</p>
+            <div class="service-features">
+              <span><i class="fas fa-check"></i> Ministry of Mines Clearance</span>
+              <span><i class="fas fa-check"></i> Tax & Royalty Payments</span>
+              <span><i class="fas fa-check"></i> Export Documentation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-num">05</div>
+          <div class="service-content">
+            <h3>Secure Logistics & Escrow</h3>
+            <p>Security is non-negotiable. We partner with the world's premier secure logistics providers to transport our minerals. We support secure escrow arrangements, SBLC, and DLC payment instruments to protect both buyer and seller in high-value transactions.</p>
+            <div class="service-features">
+              <span><i class="fas fa-check"></i> Armored Transport</span>
+              <span><i class="fas fa-check"></i> Full Insurance Coverage</span>
+              <span><i class="fas fa-check"></i> Secure Escrow / SBLC</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 Akin Minerals (E.A) Ltd. | Fully Licensed & Regulated Operations</p>
+  </footer>
+</body>
+</html>
